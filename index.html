@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FACE Platform — 貓眼科疾病聯盟研究平台</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.disease-card { border-radius:var(--radius); overflow:hidden; background:var(--card); box-shadow:var(--shadow); transition:all .25s; cursor:pointer; border:2px solid transparent; margin-bottom:10px; }
+.disease-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-hover); border-color:var(--primary-light); }
+.disease-card-header { padding:16px 20px; display:flex; align-items:center; gap:14px; }
+.disease-icon { font-size:26px; width:48px; height:48px; display:flex; align-items:center; justify-content:center; border-radius:10px; flex-shrink:0; }
+.disease-card-footer { padding:10px 20px; background:var(--bg); border-top:1px solid var(--border); font-size:12px; color:var(--primary); font-weight:600; }
+.quick-stat { border-left:4px solid var(--primary); padding-left:14px; margin-bottom:16px; }
+.quick-stat .num { font-size:28px; font-weight:800; color:var(--primary); line-height:1; }
+.quick-stat .lbl { font-size:12px; color:var(--muted); }
+.news-item { padding:12px 0; border-bottom:1px solid var(--border); display:flex; gap:14px; }
+.news-date { font-size:11px; color:var(--muted); white-space:nowrap; padding-top:3px; }
+</style>
+</head>
+<body>
+<div id="main-nav" class="site-nav"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:48px">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;font-size:12px;margin-bottom:20px">
+          <span style="color:var(--gold)">●</span> 多中心橫斷面流行病學研究平台
+        </div>
+        <h1 class="hero-title">貓眼科疾病<br><span>聯盟研究</span>平台</h1>
+        <p class="hero-sub">整合多家動物眼科醫院的臨床資料，系統性研究貓眼科疾病的盛行率、病原關聯性與危險因子，建立台灣本土的循證醫學資料庫。</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-accent btn-lg" onclick="navTo('research.html')">開始收案 →</button>
+          <button class="btn btn-ghost btn-lg" onclick="navTo('education.html')">教育資源</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num" id="h-total">0</div><div class="lbl">總收案數</div></div>
+          <div class="hero-stat"><div class="num" id="h-sites">0</div><div class="lbl">收案中心</div></div>
+          <div class="hero-stat"><div class="num">4</div><div class="lbl">檢測病原</div></div>
+          <div class="hero-stat"><div class="num">6</div><div class="lbl">眼科疾病</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:22px;border:1px solid rgba(255,255,255,.15)">
+          <div style="font-size:12px;opacity:.7;margin-bottom:12px;font-weight:600">📋 研究設計（仿 Fernandez et al. 2017）</div>
+          <div style="font-size:13px;line-height:2.1;opacity:.9">
+            ✦ 多中心橫斷面病例對照研究<br>
+            ✦ Real-time PCR 四種病原檢測<br>
+            ✦ 單 / 多變量 Logistic Regression<br>
+            ✦ 臨床症狀嚴重度評分系統<br>
+            ✦ 危險因子 OR (95% CI) 分析
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,.12)">
+            <div style="font-size:18px;font-weight:800;color:var(--gold)">FHV-1</div>
+            <div style="font-size:11px;opacity:.7;margin-top:3px">貓疱疹病毒</div>
+          </div>
+          <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,.12)">
+            <div style="font-size:18px;font-weight:800;color:var(--gold)">FCV</div>
+            <div style="font-size:11px;opacity:.7;margin-top:3px">貓卡里西病毒</div>
+          </div>
+          <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,.12)">
+            <div style="font-size:18px;font-weight:800;color:var(--gold)">C. felis</div>
+            <div style="font-size:11px;opacity:.7;margin-top:3px">貓披衣菌</div>
+          </div>
+          <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,.12)">
+            <div style="font-size:18px;font-weight:800;color:var(--gold)">M. felis</div>
+            <div style="font-size:11px;opacity:.7;margin-top:3px">貓黴漿菌</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER BAR -->
+<div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0">
+  <div style="display:flex;align-items:center;gap:28px;overflow-x:auto;padding:0 32px;max-width:1440px;margin:0 auto">
+    <div style="font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex-shrink:0">聯盟成員</div>
+    <div style="font-size:12px;color:var(--text);white-space:nowrap">🏥 <strong>台大動物醫院</strong></div>
+    <div style="font-size:12px;color:var(--text);white-space:nowrap">🏥 <strong>中興大學獸醫院</strong></div>
+    <div style="font-size:12px;color:var(--text);white-space:nowrap">🏥 <strong>台灣動物眼科中心</strong></div>
+    <div style="font-size:12px;color:var(--text);white-space:nowrap">🏥 <strong>貓頻道動物醫院</strong></div>
+    <div style="font-size:12px;color:var(--text);white-space:nowrap">🏥 <strong>亞馬動物醫院</strong></div>
+    <div style="font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;white-space:nowrap" onclick="navTo('about.html')">＋ 加入聯盟 →</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-16">
+      <div class="section-title">平台功能</div>
+      <div class="section-sub">從資料收集到統計分析，完整支援多中心眼科研究</div>
+    </div>
+    <div class="grid-4">
+      <div class="card" style="text-align:center;cursor:pointer" onclick="navTo('research.html')">
+        <div style="font-size:36px;margin-bottom:12px">📋</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px">研究收案系統</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">標準化問卷：基本特徵、生活史、疫苗接種、臨床症狀嚴重度評分（0–4）</p>
+        <div style="margin-top:14px"><span class="badge">病例組 ＋ 對照組</span></div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="navTo('stats.html')">
+        <div style="font-size:36px;margin-bottom:12px">📊</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px">即時統計分析</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">自動計算盛行率、χ²/Fisher 單變量分析，多變量 Logistic Regression OR 值展示</p>
+        <div style="margin-top:14px"><span class="badge badge-accent">自動計算</span></div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="navTo('education.html')">
+        <div style="font-size:36px;margin-bottom:12px">📚</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px">教育中心</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">各眼科疾病診斷標準、病原介紹、評分量表，適合住院醫師與持續教育</p>
+        <div style="margin-top:14px"><span class="badge badge-gold">教學資源</span></div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="exportCSV()">
+        <div style="font-size:36px;margin-bottom:12px">⬇</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px">資料匯出</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">一鍵匯出標準 CSV，直接匯入 SAS 9.4、R 4.x 進行正式統計分析</p>
+        <div style="margin-top:14px"><span class="badge">CSV / SAS / R</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISEASES + STATS -->
+<section class="section" style="background:var(--card);padding:50px 0">
+  <div class="container">
+    <div class="grid-2" style="gap:48px;align-items:start">
+      <div>
+        <div class="section-title">收案疾病分類</div>
+        <div class="section-sub">六大貓眼科疾病 + 對照組（無眼科症狀之健康貓咪）</div>
+        <div class="disease-card" onclick="navTo('education.html')">
+          <div class="disease-card-header"><div class="disease-icon" style="background:#e8f0fb">👁</div><div><strong>結膜炎 Conjunctivitis</strong><br><span style="font-size:12px;color:var(--muted)">FHV-1、FCV、C. felis、M. felis 相關</span></div></div>
+          <div class="disease-card-footer">查看診斷標準與評分量表 →</div>
+        </div>
+        <div class="disease-card" onclick="navTo('education.html')">
+          <div class="disease-card-header"><div class="disease-icon" style="background:#fdf3e3">🔍</div><div><strong>角膜炎 Keratitis</strong><br><span style="font-size:12px;color:var(--muted)">FHV-1 相關性高；樹枝狀潰瘍為病理特徵</span></div></div>
+          <div class="disease-card-footer">查看診斷標準與評分量表 →</div>
+        </div>
+        <div class="disease-card" onclick="navTo('education.html')">
+          <div class="disease-card-header"><div class="disease-icon" style="background:#f9e8f0">🩺</div><div><strong>葡萄膜炎 Uveitis</strong><br><span style="font-size:12px;color:var(--muted)">感染性與非感染性，需詳細鑑別診斷</span></div></div>
+          <div class="disease-card-footer">查看診斷標準與評分量表 →</div>
+        </div>
+        <div class="disease-card" onclick="navTo('education.html')">
+          <div class="disease-card-header"><div class="disease-icon" style="background:#e8f9ee">📏</div><div><strong>青光眼 Glaucoma</strong><br><span style="font-size:12px;color:var(--muted)">眼壓 &gt;25 mmHg；繼發性為主</span></div></div>
+          <div class="disease-card-footer">查看診斷標準與評分量表 →</div>
+        </div>
+        <div class="disease-card" onclick="navTo('education.html')">
+          <div class="disease-card-header"><div class="disease-icon" style="background:#f0f8ff">💧</div><div><strong>乾眼症 KCS</strong><br><span style="font-size:12px;color:var(--muted)">STT &lt;15 mm/min；黏液性分泌物</span></div></div>
+          <div class="disease-card-footer">查看診斷標準與評分量表 →</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">研究即時概況</div>
+        <div class="section-sub">各中心收案資料即時統計</div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="quick-stat"><div class="num" id="qs-total">0</div><div class="lbl">總收案數（目標 300 隻）</div></div>
+          <div class="prog-wrap mb-16"><div class="prog-bar" id="qs-prog" style="width:0%"></div></div>
+          <div class="grid-2" style="gap:12px;margin-bottom:16px">
+            <div class="quick-stat" style="border-color:var(--warning)"><div class="num" id="qs-cases">0</div><div class="lbl">病例組</div></div>
+            <div class="quick-stat" style="border-color:var(--accent)"><div class="num" id="qs-ctrl">0</div><div class="lbl">對照組</div></div>
+          </div>
+          <div class="divider"></div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">病原陽性率（病例組）</div>
+          <div id="qs-pathogens"></div>
+          <div style="margin-top:14px">
+            <button class="btn btn-primary btn-sm" onclick="navTo('stats.html')">查看完整統計 →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📰 最新消息</div>
+          <div class="news-item"><div class="news-date">2026/07</div><div style="font-size:13px"><span class="badge" style="margin-right:6px">公告</span>FACE Platform v2.0 正式上線，新增教育中心與統計分析模組</div></div>
+          <div class="news-item"><div class="news-date">2025/06</div><div style="font-size:13px"><span class="badge badge-accent" style="margin-right:6px">研究</span>研究計畫通過倫理委員會審查，正式開始多中心收案</div></div>
+          <div class="news-item" style="border:none"><div class="news-date">2025/05</div><div style="font-size:13px"><span class="badge badge-gold" style="margin-right:6px">教育</span>首屆貓眼科疾病研討會資料已上傳教育中心</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:60px 0">
+  <div class="container text-center">
+    <div style="font-size:28px;font-weight:800;margin-bottom:12px">加入 FACE 聯盟</div>
+    <div style="font-size:15px;opacity:.8;margin-bottom:28px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7">邀請全台動物眼科醫師共同參與，建立台灣本土貓眼科疾病的大型流行病學資料庫</div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-accent btn-lg" onclick="navTo('research.html')">立即開始收案</button>
+      <button class="btn btn-ghost btn-lg" onclick="navTo('about.html')">了解加入方式</button>
+    </div>
+  </div>
+</section>
+
+<footer id="main-footer" class="site-footer"></footer>
+<script src="assets/app.js"></script>
+<script>
+renderNav('home');
+const cases = getCases();
+const caseArr = cases.filter(c => c.group === '病例');
+const sites = [...new Set(cases.map(c => c.site).filter(Boolean))];
+document.getElementById('h-total').textContent = cases.length;
+document.getElementById('h-sites').textContent = sites.length;
+document.getElementById('qs-total').textContent = cases.length;
+document.getElementById('qs-cases').textContent = caseArr.length;
+document.getElementById('qs-ctrl').textContent = cases.filter(c => c.group === '對照').length;
+document.getElementById('qs-prog').style.width = Math.min(100, cases.length / 300 * 100) + '%';
+const pcrs = [{label:'FHV-1',key:'fhv1',color:'#c0392b'},{label:'FCV',key:'fcv',color:'#e67e22'},{label:'C. felis',key:'cf',color:'#8e44ad'},{label:'M. felis',key:'mf',color:'#2980b9'}];
+document.getElementById('qs-pathogens').innerHTML = pcrs.map(p => {
+  const r = pcrRate(caseArr, p.key);
+  const pct = parseFloat(r.rate) || 0;
+  return `<div style="margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><em>${p.label}</em><span style="font-weight:700;color:${p.color}">${r.rate}%</span></div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:${pct}%;background:${p.color}"></div></div>
+    <div style="font-size:11px;color:var(--muted)">${r.pos}/${r.n} 陽性</div>
+  </div>`;
+}).join('');
+</script>
+</body>
+</html>

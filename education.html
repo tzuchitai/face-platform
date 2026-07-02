@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>教育中心 — FACE Platform</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.edu-hero { background: linear-gradient(135deg,#103460,#1a5f8a); color:#fff; padding:40px 0; }
+.disease-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+.disease-nav-btn { padding:8px 18px; border-radius:20px; border:2px solid var(--border); background:var(--card); font-size:13px; font-weight:600; cursor:pointer; transition:all .2s; color:var(--text); }
+.disease-nav-btn.active,.disease-nav-btn:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+.disease-section { display:none; }
+.disease-section.active { display:block; }
+.pathogen-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:12px; font-weight:700; margin:3px; }
+.criteria-table td { padding:8px 12px; vertical-align:top; font-size:13px; }
+.criteria-table td:first-child { font-weight:600; color:var(--primary); width:100px; }
+.score-demo { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+.score-num { width:28px; height:28px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0; }
+.ref-item { padding:8px 0; border-bottom:1px solid var(--border); font-size:12px; line-height:1.7; }
+.ref-num { color:var(--primary); font-weight:700; margin-right:6px; }
+</style>
+</head>
+<body>
+<div id="main-nav" class="site-nav"></div>
+
+<div class="edu-hero">
+  <div class="container">
+    <div style="font-size:12px;opacity:.7;margin-bottom:8px">📚 教育中心</div>
+    <h1 style="font-size:32px;font-weight:800;margin-bottom:10px">貓眼科疾病教育資源</h1>
+    <p style="opacity:.8;font-size:15px;max-width:540px;line-height:1.7">診斷標準、病原介紹、臨床評分量表及研究方法說明，供聯盟成員與住院醫師持續教育使用</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="disease-nav" id="disease-nav">
+      <button class="disease-nav-btn active" onclick="showDisease('conjunctivitis',this)">👁 結膜炎</button>
+      <button class="disease-nav-btn" onclick="showDisease('keratitis',this)">🔍 角膜炎</button>
+      <button class="disease-nav-btn" onclick="showDisease('uveitis',this)">🩺 葡萄膜炎</button>
+      <button class="disease-nav-btn" onclick="showDisease('glaucoma',this)">📏 青光眼</button>
+      <button class="disease-nav-btn" onclick="showDisease('ks',this)">💧 乾眼症</button>
+      <button class="disease-nav-btn" onclick="showDisease('pathogens',this)">🦠 病原介紹</button>
+      <button class="disease-nav-btn" onclick="showDisease('scoring',this)">📐 評分量表</button>
+      <button class="disease-nav-btn" onclick="showDisease('methods',this)">🔬 研究方法</button>
+    </div>
+
+    <!-- ── 結膜炎 ── -->
+    <div id="dis-conjunctivitis" class="disease-section active">
+      <div class="grid-2" style="gap:24px;align-items:start">
+        <div>
+          <div class="card">
+            <div class="card-title">👁 結膜炎 Conjunctivitis <span class="badge">常見眼科疾病</span></div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:14px">結膜炎為最常見的貓眼科疾病之一，臨床表現為結膜充血、水腫及眼分泌物增加。病因包括感染性（病毒、細菌、披衣菌）及非感染性（過敏、異物）。</p>
+            <div class="section-divider">診斷標準</div>
+            <table class="criteria-table" style="width:100%">
+              <tr><td>主要症狀</td><td>結膜充血（hyperemia）、結膜水腫（chemosis）、眼分泌物</td></tr>
+              <tr><td>分泌物型態</td><td>漿液性（病毒）、黏液膿性（細菌/披衣菌）</td></tr>
+              <tr><td>輔助診斷</td><td>結膜棉棒拭子送 PCR 或細胞學</td></tr>
+              <tr><td>排除診斷</td><td>眼瞼內翻/外翻、異物、角膜潰瘍</td></tr>
+            </table>
+            <div class="section-divider">相關病原</div>
+            <div>
+              <span class="pathogen-pill" style="background:#fde8e8;color:#c0392b">FHV-1 ★★★</span>
+              <span class="pathogen-pill" style="background:#fdf3e3;color:#e67e22">FCV ★★</span>
+              <span class="pathogen-pill" style="background:#f0e8f8;color:#8e44ad">C. felis ★★★</span>
+              <span class="pathogen-pill" style="background:#e8f0fb;color:#2980b9">M. felis ★</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card mb-16">
+            <div class="card-title">臨床要點</div>
+            <div class="alert alert-info">FHV-1 所致結膜炎常合併角膜樹枝狀潰瘍（dendric ulcer），為病徵性表現。</div>
+            <div class="alert alert-warning" style="margin-top:10px">C. felis 為最重要的細菌性結膜炎病原，初期常為單側，後期可雙側；幼貓及多貓環境為高危族群。</div>
+            <div class="section-divider">研究發現（Fernandez 2017）</div>
+            <ul style="font-size:13px;line-height:2;padding-left:18px;color:var(--muted)">
+              <li>結膜炎貓咪中 FHV-1 盛行率：<strong style="color:var(--text)">24.2%</strong></li>
+              <li>FCV 盛行率：<strong style="color:var(--text)">43.6%</strong></li>
+              <li>C. felis 盛行率：<strong style="color:var(--text)">19.5%</strong></li>
+              <li>M. felis 盛行率：<strong style="color:var(--text)">38.3%</strong>（多變量分析不顯著）</li>
+              <li>純種貓 OR = 3.8（95% CI 1.7–8.6）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 角膜炎 ── -->
+    <div id="dis-keratitis" class="disease-section">
+      <div class="grid-2" style="gap:24px;align-items:start">
+        <div class="card">
+          <div class="card-title">🔍 角膜炎 Keratitis <span class="badge badge-gold">FHV-1 相關</span></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:14px">貓角膜炎最常見的感染性病因為 FHV-1。樹枝狀角膜潰瘍（dendritic ulcer）為 FHV-1 感染的病徵性表現。</p>
+          <div class="section-divider">診斷標準</div>
+          <table class="criteria-table" style="width:100%">
+            <tr><td>螢光素染色</td><td>陽性（角膜上皮缺損）</td></tr>
+            <tr><td>裂隙燈檢查</td><td>角膜浸潤、水腫、新生血管</td></tr>
+            <tr><td>病徵性表現</td><td>樹枝狀（dendritic）或地圖狀（geographic）潰瘍 → FHV-1</td></tr>
+            <tr><td>基質角膜炎</td><td>免疫媒介；間質深層浸潤</td></tr>
+            <tr><td>嗜酸球性角膜炎</td><td>棉花絨狀白色病灶；細胞學確診</td></tr>
+          </table>
+          <div class="section-divider">相關病原</div>
+          <span class="pathogen-pill" style="background:#fde8e8;color:#c0392b">FHV-1 ★★★★</span>
+          <span class="pathogen-pill" style="background:#e8f0fb;color:#2980b9">M. felis ★</span>
+        </div>
+        <div class="card">
+          <div class="card-title">角膜混濁評分（研究用）</div>
+          <div class="score-demo"><div class="score-num" style="background:#27ae60">0</div><div>角膜透明，無混濁</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e8a020">1</div><div>輕微混濁，可見虹膜細節</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e67e22">2</div><div>中度混濁，虹膜模糊</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#c0392b">3</div><div>嚴重混濁 / 明顯血管新生，無法見及虹膜</div></div>
+          <div class="section-divider" style="margin-top:16px">角膜潰瘍評分</div>
+          <div class="score-demo"><div class="score-num" style="background:#27ae60">0</div><div>螢光素染色陰性（無潰瘍）</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e8a020">1</div><div>表層角膜潰瘍（上皮缺損）</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e67e22">2</div><div>基質角膜潰瘍（深層缺損）</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#c0392b">3</div><div>穿孔性潰瘍或後彈力層膨出</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 葡萄膜炎 ── -->
+    <div id="dis-uveitis" class="disease-section">
+      <div class="card">
+        <div class="card-title">🩺 葡萄膜炎 Uveitis</div>
+        <div class="grid-2" style="gap:20px">
+          <div>
+            <div class="section-divider">診斷標準（需 2 項以上）</div>
+            <ul style="font-size:13px;line-height:2;padding-left:18px;color:var(--muted)">
+              <li>角膜水腫或後沉澱物（KPs）</li>
+              <li>前房閃輝（flare）或前房積膿</li>
+              <li>虹膜充血、虹膜後粘連</li>
+              <li>眼壓下降（&lt;10 mmHg）</li>
+              <li>瞳孔縮小（miosis）</li>
+              <li>玻璃體混濁</li>
+            </ul>
+            <div class="section-divider">常見感染性病因</div>
+            <table class="criteria-table" style="width:100%">
+              <tr><td>FeLV / FIV</td><td>最常見；建議常規篩檢</td></tr>
+              <tr><td>FIP</td><td>雙側、肉芽腫性；玻璃體混濁</td></tr>
+              <tr><td>弓蟲</td><td>Toxoplasma gondii；抗體效價</td></tr>
+              <tr><td>隱球菌</td><td>Cryptococcus；眼底視乳頭炎</td></tr>
+              <tr><td>FHV-1</td><td>急性期；角膜潰瘍合併</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="section-divider">前葡萄膜炎嚴重度評分</div>
+            <div class="score-demo"><div class="score-num" style="background:#27ae60">0</div><div>正常（無炎症反應）</div></div>
+            <div class="score-demo"><div class="score-num" style="background:#e8a020">1</div><div>輕度：輕微閃輝，無 KPs</div></div>
+            <div class="score-demo"><div class="score-num" style="background:#e67e22">2</div><div>中度：明顯閃輝，少量 KPs</div></div>
+            <div class="score-demo"><div class="score-num" style="background:#c0392b">3</div><div>重度：前房積膿、虹膜後粘連</div></div>
+            <div class="alert alert-warning" style="margin-top:16px">
+              <strong>注意：</strong>貓急性葡萄膜炎合併青光眼（繼發性）為臨床常見組合，需同步評估眼壓。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 青光眼 ── -->
+    <div id="dis-glaucoma" class="disease-section">
+      <div class="card">
+        <div class="card-title">📏 青光眼 Glaucoma</div>
+        <div class="grid-2" style="gap:20px">
+          <div>
+            <div class="section-divider">診斷標準</div>
+            <table class="criteria-table" style="width:100%">
+              <tr><td>眼壓</td><td>&gt;25 mmHg（反彈式眼壓計）；正常值 15–25 mmHg</td></tr>
+              <tr><td>牛眼（buphthalmos）</td><td>慢性青光眼；眼球增大</td></tr>
+              <tr><td>角膜水腫</td><td>眼壓急升所致</td></tr>
+              <tr><td>視神經盤</td><td>視神經盤凹陷（cupping）；視網膜萎縮</td></tr>
+            </table>
+            <div class="section-divider">分類</div>
+            <ul style="font-size:13px;line-height:2;padding-left:18px;color:var(--muted)">
+              <li><strong style="color:var(--text)">原發性：</strong>少見，多為品種相關（如緬甸貓）</li>
+              <li><strong style="color:var(--text)">繼發性：</strong>常見；葡萄膜炎、水晶體脫位、腫瘤</li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-divider">眼壓評分（本研究）</div>
+            <table style="font-size:13px;width:100%;border-collapse:collapse">
+              <tr style="background:var(--primary);color:#fff"><th style="padding:7px 10px">分級</th><th style="padding:7px 10px">眼壓</th><th style="padding:7px 10px">臨床意義</th></tr>
+              <tr><td style="padding:7px 10px">正常</td><td style="padding:7px 10px">15–25 mmHg</td><td style="padding:7px 10px">無需處理</td></tr>
+              <tr style="background:#fafbfc"><td style="padding:7px 10px">輕度升高</td><td style="padding:7px 10px">26–35 mmHg</td><td style="padding:7px 10px">密切監測</td></tr>
+              <tr><td style="padding:7px 10px">中度升高</td><td style="padding:7px 10px">36–50 mmHg</td><td style="padding:7px 10px">立即降壓治療</td></tr>
+              <tr style="background:#fafbfc"><td style="padding:7px 10px">重度升高</td><td style="padding:7px 10px">&gt;50 mmHg</td><td style="padding:7px 10px">緊急處置</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 乾眼症 ── -->
+    <div id="dis-ks" class="disease-section">
+      <div class="card">
+        <div class="card-title">💧 乾眼症 KCS (Keratoconjunctivitis Sicca)</div>
+        <div class="grid-2" style="gap:20px">
+          <div>
+            <div class="section-divider">診斷標準</div>
+            <table class="criteria-table" style="width:100%">
+              <tr><td>STT-1</td><td>&lt;15 mm/min（正常值 ≥15）；重度 &lt;5 mm/min</td></tr>
+              <tr><td>臨床症狀</td><td>黏液膿性分泌物、結膜充血、角膜色素沉著</td></tr>
+              <tr><td>螢光素染色</td><td>可見點狀角膜潰瘍</td></tr>
+              <tr><td>Bengal rose</td><td>染色死亡上皮細胞</td></tr>
+            </table>
+            <div class="section-divider">常見病因（貓）</div>
+            <ul style="font-size:13px;line-height:2;padding-left:18px;color:var(--muted)">
+              <li>FHV-1 感染後神經損傷</li>
+              <li>C. felis 慢性感染</li>
+              <li>藥物性（sulfonamide）</li>
+              <li>特發性（貓較犬少見）</li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-divider">STT 分類</div>
+            <div class="score-demo"><div class="score-num" style="background:#27ae60">≥15</div><div>正常淚液分泌</div></div>
+            <div class="score-demo"><div class="score-num" style="background:#e8a020">10–14</div><div>輕度乾眼（邊界值）</div></div>
+            <div class="score-demo"><div class="score-num" style="background:#e67e22">5–9</div><div>中度乾眼</div></div>
+            <div class="score-demo"><div class="score-num" style="background:#c0392b">&lt;5</div><div>重度乾眼</div></div>
+            <div class="alert alert-info" style="margin-top:16px">貓 STT 值天然低於犬，部分資料建議貓的正常低值為 11–12 mm/min，判讀時需考量品種差異。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 病原介紹 ── -->
+    <div id="dis-pathogens" class="disease-section">
+      <div class="grid-2" style="gap:20px">
+        <div class="card">
+          <div class="card-title">🦠 FHV-1 貓疱疹病毒第一型</div>
+          <table class="criteria-table" style="width:100%">
+            <tr><td>分類</td><td>Alphaherpesviridae；DNA 病毒</td></tr>
+            <tr><td>傳播</td><td>直接接觸分泌物；飛沫</td></tr>
+            <tr><td>潛伏</td><td>三叉神經節；壓力誘發再活化</td></tr>
+            <tr><td>目標基因</td><td>B gene（S49775）</td></tr>
+            <tr><td>臨床</td><td>結膜炎、角膜炎（樹枝狀潰瘍）、上呼吸道症狀</td></tr>
+            <tr><td>疫苗</td><td>核心疫苗（MLV / 滅活）；保護力部分</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🦠 FCV 貓卡里西病毒</div>
+          <table class="criteria-table" style="width:100%">
+            <tr><td>分類</td><td>Caliciviridae；正鏈 RNA</td></tr>
+            <tr><td>傳播</td><td>直接接觸；環境存活 4 週</td></tr>
+            <tr><td>目標基因</td><td>5' UTR（DQ424892）</td></tr>
+            <tr><td>臨床</td><td>口腔潰瘍、跛行症候群、結膜炎、慢性口炎（GS）</td></tr>
+            <tr><td>特點</td><td>高度基因變異性；準種（quasispecies）</td></tr>
+            <tr><td>疫苗</td><td>核心疫苗；交叉保護有限</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🦠 Chlamydophila felis 貓披衣菌</div>
+          <table class="criteria-table" style="width:100%">
+            <tr><td>分類</td><td>專性胞內寄生菌</td></tr>
+            <tr><td>傳播</td><td>直接眼-眼接觸；多貓環境</td></tr>
+            <tr><td>目標基因</td><td>ompA（AP006861）</td></tr>
+            <tr><td>臨床</td><td>結膜炎（初期單側，後雙側）；鼻分泌物；肺炎少見</td></tr>
+            <tr><td>特點</td><td>幼貓和多貓高危；健康貓盛行率約 2%</td></tr>
+            <tr><td>疫苗</td><td>非核心疫苗；可減輕症狀</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🦠 Mycoplasma felis 貓黴漿菌</div>
+          <table class="criteria-table" style="width:100%">
+            <tr><td>分類</td><td>缺乏細胞壁的細菌</td></tr>
+            <tr><td>分布</td><td>上呼吸道正常菌叢；健康貓 20% 陽性</td></tr>
+            <tr><td>目標基因</td><td>16S rRNA（AY741674）</td></tr>
+            <tr><td>臨床</td><td>結膜炎（角色尚爭議）；上呼吸道症狀</td></tr>
+            <tr><td>特點</td><td>可能為繼發感染或機會致病菌</td></tr>
+            <tr><td>研究</td><td>多變量分析中角色不確定（Fernandez 2017）</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 評分量表 ── -->
+    <div id="dis-scoring" class="disease-section">
+      <div class="grid-2" style="gap:20px">
+        <div class="card">
+          <div class="card-title">📐 眼科症狀評分量表（本研究標準）</div>
+          <div class="section-divider">眼分泌物（0–4）</div>
+          <div class="score-demo"><div class="score-num" style="background:#27ae60">0</div><div>無分泌物</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#95c93d">1</div><div>輕微漿液性分泌物</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e8a020">2</div><div>中度黏液性分泌物</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e67e22">3</div><div>嚴重膿性分泌物</div></div>
+          <div class="score-demo" style="border:none"><div class="score-num" style="background:#c0392b">4</div><div>極重度持續性膿性分泌物</div></div>
+
+          <div class="section-divider">結膜充血（0–4）</div>
+          <div class="score-demo"><div class="score-num" style="background:#27ae60">0</div><div>正常，無充血</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#95c93d">1</div><div>輕微充血</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e8a020">2</div><div>中度充血</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e67e22">3</div><div>嚴重充血合併結膜水腫</div></div>
+          <div class="score-demo" style="border:none"><div class="score-num" style="background:#c0392b">4</div><div>極重度化學性炎症反應</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">📐 全身症狀與其他評分</div>
+          <div class="section-divider">淋巴結（0–2，仿 Fernandez 2017）</div>
+          <div class="score-demo"><div class="score-num" style="background:#27ae60">0</div><div>全部正常</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e8a020">1</div><div>頜下淋巴結腫大</div></div>
+          <div class="score-demo" style="border:none"><div class="score-num" style="background:#c0392b">2</div><div>其他淋巴結亦腫大</div></div>
+
+          <div class="section-divider">打噴嚏（0–2，仿 Fernandez 2017）</div>
+          <div class="score-demo"><div class="score-num" style="background:#27ae60">0</div><div>無</div></div>
+          <div class="score-demo"><div class="score-num" style="background:#e8a020">1</div><div>偶發（occasional）</div></div>
+          <div class="score-demo" style="border:none"><div class="score-num" style="background:#c0392b">2</div><div>頻繁（frequent）</div></div>
+
+          <div class="section-divider">眼壓（mmHg）</div>
+          <div style="font-size:13px;line-height:2;color:var(--muted)">
+            正常：15–25 mmHg<br>
+            輕度升高：26–35 mmHg<br>
+            中度升高：36–50 mmHg<br>
+            重度升高：&gt;50 mmHg
+          </div>
+
+          <div class="section-divider">STT（mm/min）</div>
+          <div style="font-size:13px;line-height:2;color:var(--muted)">
+            正常：≥15 mm/min<br>
+            輕度乾眼：10–14 mm/min<br>
+            中度乾眼：5–9 mm/min<br>
+            重度乾眼：&lt;5 mm/min
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 研究方法 ── -->
+    <div id="dis-methods" class="disease-section">
+      <div class="grid-2" style="gap:20px">
+        <div class="card">
+          <div class="card-title">🔬 研究設計與統計方法</div>
+          <div class="section-divider">研究設計</div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:12px">本研究仿照 Fernandez et al. (2017) 之多中心橫斷面病例對照研究設計，以個別貓咪為實驗單位，顯著水準 α = 0.05。</p>
+          <div class="section-divider">統計分析流程</div>
+          <div style="font-size:13px;line-height:1.8">
+            <div style="background:var(--tag-bg);padding:10px 14px;border-radius:6px;margin-bottom:8px">
+              <strong>步驟一：描述性統計</strong><br>
+              各組特徵、盛行率以 n (%) 表示
+            </div>
+            <div style="background:#fdf3e3;padding:10px 14px;border-radius:6px;margin-bottom:8px">
+              <strong>步驟二：單變量分析</strong><br>
+              類別變數：χ²/Fisher's exact test<br>
+              連續變數：ANOVA 或 Mann-Whitney U
+            </div>
+            <div style="background:#e6f9ee;padding:10px 14px;border-radius:6px;margin-bottom:8px">
+              <strong>步驟三：多變量分析</strong><br>
+              臨床病況：Binary logistic regression（OR, 95% CI）<br>
+              嚴重度：Generalized linear model
+            </div>
+            <div style="background:#fde8e8;padding:10px 14px;border-radius:6px">
+              <strong>步驟四：變數選取</strong><br>
+              P ≤ 0.25 入模；手動逐步篩選（manual stepwise）<br>
+              共線性處理：選擇單變量中 P 值較小者
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📖 參考文獻</div>
+          <div class="ref-item"><span class="ref-num">1.</span>Fernandez M, et al. Prevalence of feline herpesvirus-1, feline calicivirus, Chlamydophila felis and Mycoplasma felis DNA and associated risk factors in cats in Spain. <em>J Feline Med Surg</em> 2017;19(4):461–469.</div>
+          <div class="ref-item"><span class="ref-num">2.</span>Thiry E, et al. Feline herpesvirus infection. ABCD guidelines on prevention and management. <em>J Feline Med Surg</em> 2009;11:547–555.</div>
+          <div class="ref-item"><span class="ref-num">3.</span>Radford AD, et al. Feline calicivirus infection. ABCD guidelines. <em>J Feline Med Surg</em> 2009;11:556–564.</div>
+          <div class="ref-item"><span class="ref-num">4.</span>Sykes JE. Feline chlamydiosis. <em>Clin Tech Small Anim Pract</em> 2005;20:129–134.</div>
+          <div class="ref-item"><span class="ref-num">5.</span>Low HC, et al. Prevalence of FHV-1, Chlamydophila felis and Mycoplasma spp DNA in conjunctival cells from cats with/without conjunctivitis. <em>Am J Vet Res</em> 2007;68:643–648.</div>
+          <div class="ref-item"><span class="ref-num">6.</span>Lee-Fowler T. Feline respiratory disease: what is the role of Mycoplasma species? <em>J Feline Med Surg</em> 2014;16:563–571.</div>
+          <div class="ref-item" style="border:none"><span class="ref-num">7.</span>Day MJ, et al. WSAVA guidelines for the vaccination of dogs and cats. <em>J Small Anim Pract</em> 2010;51:1–32.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="main-footer" class="site-footer"></footer>
+<script src="assets/app.js"></script>
+<script>
+renderNav('education');
+function showDisease(id, btn) {
+  document.querySelectorAll('.disease-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.disease-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('dis-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+// Handle hash routing
+const hash = location.hash.replace('#','');
+if (hash) {
+  const btn = document.querySelector(`.disease-nav-btn[onclick*="${hash}"]`);
+  if (btn) showDisease(hash, btn);
+}
+</script>
+</body>
+</html>

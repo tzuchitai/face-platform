@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>統計分析 — FACE Platform</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.page-hero { background: linear-gradient(135deg,#103460,#1a5f8a); color:#fff; padding:32px 0; }
+.pct-high { color:#c0392b; font-weight:700; }
+.pct-mid  { color:#e67e22; font-weight:600; }
+.pct-low  { color:#27ae60; }
+.or-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+.or-lbl { width:170px; font-size:12px; flex-shrink:0; }
+.or-bar-wrap { flex:1; height:14px; background:#e8edf2; border-radius:4px; overflow:hidden; }
+.or-bar { height:100%; border-radius:4px; background:var(--primary); transition:width .5s; }
+.or-val { width:70px; text-align:right; font-size:12px; font-weight:700; color:var(--primary); }
+.sig-star { color:var(--danger); font-weight:700; }
+</style>
+</head>
+<body>
+<div id="main-nav" class="site-nav"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <div style="font-size:12px;opacity:.7;margin-bottom:6px">📊 統計分析</div>
+    <h1 style="font-size:28px;font-weight:800;margin-bottom:8px">流行病學統計分析</h1>
+    <p style="opacity:.8;font-size:14px">盛行率・單變量分析・多變量 Logistic Regression・危險因子 OR 值</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:28px">
+  <div class="container">
+
+    <!-- Summary stats -->
+    <div class="grid-4" style="margin-bottom:24px">
+      <div class="stat-card"><div class="stat-num" id="st-total">0</div><div class="stat-lbl">總收案數</div></div>
+      <div class="stat-card" style="border-top-color:var(--warning)"><div class="stat-num" id="st-cases">0</div><div class="stat-lbl">病例組</div></div>
+      <div class="stat-card" style="border-top-color:var(--accent)"><div class="stat-num" id="st-ctrl">0</div><div class="stat-lbl">對照組</div></div>
+      <div class="stat-card" style="border-top-color:#8e44ad"><div class="stat-num" id="st-coinf">0</div><div class="stat-lbl">共同感染數</div></div>
+    </div>
+
+    <div class="alert alert-info" style="margin-bottom:20px">
+      統計分析仿照 Fernandez et al. (2017) 方法：單變量 χ²/Fisher's exact test（P≤0.25 入模）→ 多變量 Logistic Regression（Manual stepwise）。資料累積至 30 例後統計效力明顯增強。
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-prev',this)">🦠 Table 1：盛行率</button>
+      <button class="tab-btn" onclick="switchTab('tab-uni',this)">📋 Table 2：單變量</button>
+      <button class="tab-btn" onclick="switchTab('tab-multi',this)">⚠ Table 3：多變量 OR</button>
+      <button class="tab-btn" onclick="switchTab('tab-severity',this)">📈 Table 4：嚴重度</button>
+      <button class="tab-btn" onclick="switchTab('tab-demo',this)">👥 人口學分布</button>
+    </div>
+
+    <!-- TABLE 1: 盛行率 -->
+    <div id="tab-prev" class="tab-pane active">
+      <div class="card">
+        <div class="card-title">Table 1 — 各病原於各疾病組之盛行率 <span class="badge">自動計算</span></div>
+        <div class="table-wrap">
+          <table id="prev-table">
+            <thead>
+              <tr>
+                <th>病原</th>
+                <th>對照組<br><small id="n-ctrl">(n=0)</small></th>
+                <th>全病例組<br><small id="n-all">(n=0)</small></th>
+                <th>結膜炎<br><small id="n-conj">(n=0)</small></th>
+                <th>角膜炎<br><small id="n-kera">(n=0)</small></th>
+                <th>葡萄膜炎<br><small id="n-uv">(n=0)</small></th>
+                <th>乾眼症<br><small id="n-ks">(n=0)</small></th>
+              </tr>
+            </thead>
+            <tbody id="prev-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--muted)">
+          資料以 n (%) 呈現。顏色標示：<span class="pct-high">紅色 ≥35%</span>・<span class="pct-mid">橘色 18–34%</span>・<span class="pct-low">綠色 &lt;18%</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:20px;margin-top:20px">
+        <div class="card">
+          <div class="card-title">共同感染分析</div>
+          <div id="coinf-detail"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">參考值對照（Fernandez 2017，西班牙）</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>病原</th><th>對照組</th><th>結膜炎</th><th>備註</th></tr></thead>
+              <tbody>
+                <tr><td>FHV-1</td><td class="pct-low">6.1%</td><td class="pct-mid">24.2%</td><td>P&lt;0.001</td></tr>
+                <tr><td>FCV</td><td class="pct-low">15.3%</td><td class="pct-mid">43.6%</td><td>P&lt;0.001</td></tr>
+                <tr><td>C. felis</td><td class="pct-low">2.0%</td><td class="pct-mid">19.5%</td><td>P&lt;0.001</td></tr>
+                <tr><td>M. felis</td><td class="pct-mid">20.4%</td><td class="pct-mid">38.3%</td><td>P=0.003</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE 2: 單變量 -->
+    <div id="tab-uni" class="tab-pane">
+      <div class="card">
+        <div class="card-title">Table 2 — 危險因子單變量分析 <span class="badge">χ²/Fisher's exact</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>危險因子</th><th>對照組 n(%)</th><th>病例組 n(%)</th><th>差異(%)</th><th>顯著性</th></tr>
+            </thead>
+            <tbody id="uni-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--muted)">
+          ★ 差異 &gt;15% 且樣本數 ≥10 標記為初步顯著。正式分析請匯出 CSV 後使用 SAS/R。
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE 3: 多變量 OR -->
+    <div id="tab-multi" class="tab-pane">
+      <div class="grid-2" style="gap:20px">
+        <div class="card">
+          <div class="card-title">Table 3 — 多變量 Logistic Regression（OR 值）<span class="badge">參考值</span></div>
+          <div class="alert alert-warning">
+            以下為 Fernandez et al. (2017) 參考值。當本研究資料累積足夠後，系統將自動計算本地 OR 值。
+          </div>
+          <div id="or-visual">
+            <div class="or-row" style="font-size:11px;font-weight:700;color:var(--muted);border:none;padding-bottom:4px">
+              <div class="or-lbl">預測因子（結膜炎）</div>
+              <div class="or-bar-wrap" style="background:transparent">OR 比較條形</div>
+              <div class="or-val">OR 值</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">本研究當前 OR 估計</div>
+          <div id="local-or">
+            <div style="color:var(--muted);font-size:13px;text-align:center;padding:30px">
+              資料累積至 30 例以上後顯示
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE 4: 嚴重度 -->
+    <div id="tab-severity" class="tab-pane">
+      <div class="card">
+        <div class="card-title">Table 4 — 嚴重度預測因子（多變量）<span class="badge">參考值 + 本地</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>臨床症狀</th><th>顯著預測因子（參考）</th><th>本研究均值</th><th>說明</th></tr></thead>
+            <tbody id="sev-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">各評分分布（本研究）</div>
+        <div id="score-dist"></div>
+      </div>
+    </div>
+
+    <!-- 人口學分布 -->
+    <div id="tab-demo" class="tab-pane">
+      <div class="grid-3" style="gap:20px">
+        <div class="card">
+          <div class="card-title">年齡分布</div>
+          <div id="age-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">性別 / 結紮</div>
+          <div id="sex-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">生活型態</div>
+          <div id="lifestyle-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">同居貓數</div>
+          <div id="cats-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">疫苗接種狀態</div>
+          <div id="vacc-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">品種分布</div>
+          <div id="breed-chart"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="main-footer" class="site-footer"></footer>
+<script src="assets/app.js"></script>
+<script>
+renderNav('stats');
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function groupBy(arr, diag) {
+  if (!diag) return arr.filter(c => c.group === '病例');
+  return arr.filter(c => c.group === '病例' && (c.diagnosis||[]).includes(diag));
+}
+
+function barChart(data, colors) {
+  const max = Math.max(...data.map(d=>d.n), 1);
+  return data.map((d,i) => `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px">
+      <div style="width:80px;flex-shrink:0">${d.label}</div>
+      <div class="prog-wrap" style="flex:1">
+        <div class="prog-bar" style="width:${d.n/max*100}%;background:${colors?colors[i%colors.length]:['var(--primary)','var(--warning)','var(--accent)','#8e44ad'][i%4]}"></div>
+      </div>
+      <div style="width:28px;text-align:right;font-weight:700">${d.n}</div>
+    </div>`).join('');
+}
+
+function renderAll() {
+  const cases = getCases();
+  const caseArr = cases.filter(c => c.group === '病例');
+  const ctrlArr = cases.filter(c => c.group === '對照');
+  const conjArr = groupBy(cases, '結膜炎');
+  const keraArr = groupBy(cases, '角膜炎');
+  const uvArr   = groupBy(cases, '葡萄膜炎');
+  const ksArr   = groupBy(cases, '乾眼症');
+
+  // Stats
+  document.getElementById('st-total').textContent = cases.length;
+  document.getElementById('st-cases').textContent = caseArr.length;
+  document.getElementById('st-ctrl').textContent = ctrlArr.length;
+  const coinf = cases.filter(c => {
+    const keys = ['fhv1','fcv','cf','mf'];
+    return c.pcr && keys.filter(k=>c.pcr[k]==='陽性').length>=2;
+  });
+  document.getElementById('st-coinf').textContent = coinf.length;
+
+  // n labels
+  document.getElementById('n-ctrl').textContent = `(n=${ctrlArr.length})`;
+  document.getElementById('n-all').textContent = `(n=${caseArr.length})`;
+  document.getElementById('n-conj').textContent = `(n=${conjArr.length})`;
+  document.getElementById('n-kera').textContent = `(n=${keraArr.length})`;
+  document.getElementById('n-uv').textContent = `(n=${uvArr.length})`;
+  document.getElementById('n-ks').textContent = `(n=${ksArr.length})`;
+
+  // Table 1
+  const pathogens = [
+    {label:'FHV-1', key:'fhv1'},
+    {label:'FCV', key:'fcv'},
+    {label:'C. felis', key:'cf'},
+    {label:'M. felis', key:'mf'},
+  ];
+  document.getElementById('prev-tbody').innerHTML = pathogens.map(p => {
+    const groups = [ctrlArr, caseArr, conjArr, keraArr, uvArr, ksArr];
+    return `<tr><td><strong><em>${p.label}</em></strong></td>${groups.map(g=>rateCell(pcrRate(g,p.key))).join('')}</tr>`;
+  }).join('');
+
+  // Coinfection detail
+  const withPcr = cases.filter(c=>c.pcr);
+  document.getElementById('coinf-detail').innerHTML = `
+    <div style="font-size:13px;line-height:2.2">
+      <div>已送驗 PCR：<strong>${withPcr.length}</strong> 隻</div>
+      <div>共同感染（≥2 種病原陽性）：<strong>${coinf.length}</strong> 隻</div>
+      <div>共同感染率：<strong style="color:var(--primary)">${withPcr.length ? (coinf.length/withPcr.length*100).toFixed(1) : '—'}%</strong></div>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:11px;color:var(--muted)">
+        參考值（Fernandez 2017）：全體 28.2%・病例組 35.4%
+      </div>
+    </div>`;
+
+  // Table 2: 單變量
+  const factors = [
+    { label:'公貓', fn: c=>c.sex?.startsWith('公貓') },
+    { label:'純種', fn: c=>c.breed==='純種' },
+    { label:'有戶外活動', fn: c=>c.indoor==='有戶外活動' },
+    { label:'多貓（>1 隻）', fn: c=>c.cats!=='1' },
+    { label:'疫苗不足', fn: c=>c.vacc!=='適當' },
+    { label:'FHV-1 陽性', fn: c=>c.pcr?.fhv1==='陽性' },
+    { label:'FCV 陽性',   fn: c=>c.pcr?.fcv==='陽性' },
+    { label:'C. felis 陽性', fn: c=>c.pcr?.cf==='陽性' },
+    { label:'M. felis 陽性', fn: c=>c.pcr?.mf==='陽性' },
+  ];
+  document.getElementById('uni-tbody').innerHTML = factors.map(f => {
+    const cn = ctrlArr.filter(f.fn).length;
+    const dn = caseArr.filter(f.fn).length;
+    const cp = ctrlArr.length ? (cn/ctrlArr.length*100).toFixed(0) : 0;
+    const dp = caseArr.length ? (dn/caseArr.length*100).toFixed(0) : 0;
+    const diff = Math.abs(parseFloat(dp)-parseFloat(cp));
+    const sig = diff>15 && cases.length>=10;
+    return `<tr>
+      <td>${f.label}</td>
+      <td>${cn}/${ctrlArr.length} (${cp}%)</td>
+      <td>${dn}/${caseArr.length} (${dp}%)</td>
+      <td class="${diff>15?'pct-high':diff>8?'pct-mid':'pct-low'}">${isNaN(diff)?'—':diff.toFixed(0)+'%'}</td>
+      <td>${cases.length<10?'<span style="color:var(--muted)">資料不足</span>':sig?'<span class="sig-star">★ 顯著</span>':'—'}</td>
+    </tr>`;
+  }).join('');
+
+  // Table 3: OR visual (reference values)
+  const orData = [
+    { label:'C. felis 陽性', or:27.2, ci:'3.3–222', p:'**' },
+    { label:'FCV 陽性',      or:3.1,  ci:'1.4–7.2', p:'**' },
+    { label:'FHV-1 陽性',   or:3.3,  ci:'1.2–9.3', p:'*' },
+    { label:'多貓（2–6）',   or:3.8,  ci:'1.8–8.0', p:'**' },
+    { label:'純種貓',        or:3.8,  ci:'1.7–8.6', p:'**' },
+    { label:'戶外活動',      or:2.6,  ci:'1.1–6.1', p:'*' },
+    { label:'疫苗不足',      or:2.7,  ci:'1.4–5.1', p:'**' },
+  ];
+  const maxOR = Math.max(...orData.map(d=>d.or));
+  document.getElementById('or-visual').innerHTML += orData.map(d=>`
+    <div class="or-row">
+      <div class="or-lbl">${d.label}</div>
+      <div class="or-bar-wrap"><div class="or-bar" style="width:${d.or/maxOR*100}%"></div></div>
+      <div class="or-val">OR ${d.or} <span class="sig-star" style="font-size:10px">${d.p}</span></div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);padding-left:170px;margin-top:-6px;margin-bottom:4px">95% CI: ${d.ci}</div>
+  `).join('');
+
+  // Local OR estimate
+  if (cases.length >= 10) {
+    const localOR = factors.map(f => {
+      const cn = ctrlArr.filter(f.fn).length, cN = ctrlArr.length;
+      const dn = caseArr.filter(f.fn).length, dN = caseArr.length;
+      if (!cN||!dN||cn===0||cn===cN||dn===0||dn===dN) return null;
+      const or = (dn/(dN-dn)) / (cn/(cN-cn));
+      return { label:f.label, or:or.toFixed(2) };
+    }).filter(Boolean);
+    document.getElementById('local-or').innerHTML = localOR.length
+      ? localOR.map(d=>`<div class="or-row"><div class="or-lbl">${d.label}</div><div class="or-bar-wrap"><div class="or-bar" style="width:${Math.min(100,d.or/20*100)}%;background:var(--accent)"></div></div><div class="or-val" style="color:var(--accent)">OR ${d.or}</div></div>`).join('')
+      : '<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">資料不足以估計</div>';
+  }
+
+  // Table 4: severity
+  const sevData = [
+    { sign:'眼分泌物（0–4）', pred:'FHV-1**, C. felis*', local: caseArr.length ? (caseArr.reduce((a,c)=>a+(c.scores?.discharge||0),0)/caseArr.length).toFixed(2) : '—', note:'高者與FHV-1相關' },
+    { sign:'結膜充血（0–4）', pred:'FHV-1***, C. felis***', local: caseArr.length ? (caseArr.reduce((a,c)=>a+(c.scores?.conjunctiva||0),0)/caseArr.length).toFixed(2) : '—', note:'幼貓較成貓高' },
+    { sign:'角膜混濁（0–3）', pred:'FHV-1***', local: caseArr.length ? (caseArr.reduce((a,c)=>a+(c.scores?.cornea||0),0)/caseArr.length).toFixed(2) : '—', note:'角膜潰瘍與 FHV-1 相關' },
+    { sign:'角膜潰瘍（0–3）', pred:'FHV-1***', local: caseArr.length ? (caseArr.reduce((a,c)=>a+(c.scores?.ulcer||0),0)/caseArr.length).toFixed(2) : '—', note:'樹枝狀潰瘍為病徵' },
+  ];
+  document.getElementById('sev-tbody').innerHTML = sevData.map(d=>`
+    <tr><td>${d.sign}</td><td>${d.pred}</td><td><strong>${d.local}</strong></td><td style="color:var(--muted);font-size:12px">${d.note}</td></tr>`).join('');
+
+  // Score distribution
+  const scoreKeys = [{k:'discharge',l:'眼分泌物'},{k:'conjunctiva',l:'結膜充血'},{k:'cornea',l:'角膜混濁'},{k:'ulcer',l:'角膜潰瘍'}];
+  document.getElementById('score-dist').innerHTML = `<div class="grid-2" style="gap:16px">${scoreKeys.map(sk=>{
+    const maxS = sk.k==='cornea'||sk.k==='ulcer'?3:4;
+    const dist = Array.from({length:maxS+1},(_,i)=>({label:`${i}分`,n:caseArr.filter(c=>(c.scores?.[sk.k]||0)===i).length}));
+    const total = caseArr.length||1;
+    return `<div><div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:8px">${sk.l}</div>
+      ${dist.map(d=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px">
+        <div style="width:30px">${d.label}</div>
+        <div class="prog-wrap" style="flex:1"><div class="prog-bar" style="width:${d.n/total*100}%;background:var(--primary-light)"></div></div>
+        <div style="width:40px;font-size:11px;color:var(--muted)">${d.n} (${(d.n/total*100).toFixed(0)}%)</div>
+      </div>`).join('')}
+    </div>`;
+  }).join('')}</div>`;
+
+  // Demographics
+  const ages = ['幼貓','青少年','成貓','老齡'];
+  document.getElementById('age-chart').innerHTML = barChart(ages.map(a=>({label:a,n:cases.filter(c=>c.age===a).length})));
+
+  const sexes = ['公貓-未結','公貓-已結','母貓-未結','母貓-已結'];
+  document.getElementById('sex-chart').innerHTML = barChart(sexes.map(s=>({label:s,n:cases.filter(c=>c.sex===s).length})));
+
+  document.getElementById('lifestyle-chart').innerHTML = barChart([
+    {label:'完全室內',n:cases.filter(c=>c.indoor==='完全室內').length},
+    {label:'有戶外活動',n:cases.filter(c=>c.indoor==='有戶外活動').length},
+  ]);
+
+  document.getElementById('cats-chart').innerHTML = barChart([
+    {label:'1 隻',n:cases.filter(c=>c.cats==='1').length},
+    {label:'2–6 隻',n:cases.filter(c=>c.cats==='2-6').length},
+    {label:'>6 隻',n:cases.filter(c=>c.cats==='>6').length},
+  ]);
+
+  document.getElementById('vacc-chart').innerHTML = barChart([
+    {label:'適當',n:cases.filter(c=>c.vacc==='適當').length},
+    {label:'不足',n:cases.filter(c=>c.vacc==='不足').length},
+    {label:'不明',n:cases.filter(c=>c.vacc==='不明').length},
+  ],['var(--accent)','var(--danger)','var(--muted)']);
+
+  document.getElementById('breed-chart').innerHTML = barChart([
+    {label:'非純種',n:cases.filter(c=>c.breed==='非純種').length},
+    {label:'純種',n:cases.filter(c=>c.breed==='純種').length},
+  ]);
+}
+
+renderAll();
+</script>
+</body>
+</html>

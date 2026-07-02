@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>關於聯盟 — FACE Platform</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.page-hero { background: linear-gradient(135deg,#103460,#1a5f8a); color:#fff; padding:40px 0; }
+.timeline { position:relative; padding-left:24px; }
+.timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:var(--border); }
+.tl-item { position:relative; padding-bottom:24px; }
+.tl-dot { position:absolute; left:-20px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--primary); border:2px solid #fff; box-shadow:0 0 0 2px var(--primary); }
+.tl-date { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+.tl-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
+.tl-desc { font-size:13px; color:var(--muted); line-height:1.7; }
+.center-card { border:2px solid var(--border); border-radius:var(--radius); padding:18px; transition:all .2s; }
+.center-card:hover { border-color:var(--primary-light); box-shadow:var(--shadow-hover); }
+.center-status { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px; }
+.status-active { background:#e6f9ee; color:var(--accent); }
+.status-recruiting { background:#fdf3e3; color:var(--gold); }
+.join-step { display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--border); }
+.join-num { width:36px; height:36px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div id="main-nav" class="site-nav"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <div style="font-size:12px;opacity:.7;margin-bottom:6px">ℹ 關於聯盟</div>
+    <h1 style="font-size:32px;font-weight:800;margin-bottom:10px">關於 FACE 聯盟</h1>
+    <p style="opacity:.8;font-size:15px;max-width:580px;line-height:1.7">Feline Alliance for Cat Eye disease — 致力於建立台灣本土貓眼科疾病流行病學資料，推動循證獸醫學發展</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-mission',this)">🎯 使命與目標</button>
+      <button class="tab-btn" onclick="switchTab('tab-protocol',this)">📋 研究計畫書</button>
+      <button class="tab-btn" onclick="switchTab('tab-centers',this)" id="btn-centers">🏥 收案中心</button>
+      <button class="tab-btn" onclick="switchTab('tab-join',this)">✉ 加入聯盟</button>
+    </div>
+
+    <!-- 使命 -->
+    <div id="tab-mission" class="tab-pane active">
+      <div class="grid-2" style="gap:24px;align-items:start">
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title">🎯 研究使命</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:14px">
+              貓眼科疾病在台灣的流行病學資料目前付之闕如。FACE 聯盟以 Fernandez et al. (2017) 西班牙多中心研究為藍本，建立台灣本土的大型橫斷面流行病學資料庫，評估四種主要病原（FHV-1、FCV、<em>C. felis</em>、<em>M. felis</em>）與貓眼科疾病的關聯性，並分析相關危險因子。
+            </p>
+            <div class="section-divider">研究假說</div>
+            <ul style="font-size:13px;line-height:2.1;padding-left:18px;color:var(--muted)">
+              <li>台灣貓眼科疾病之病原分布與西班牙相似</li>
+              <li>FHV-1 與角膜炎、結膜炎顯著相關</li>
+              <li>C. felis 為結膜炎最重要的感染性病因</li>
+              <li>多貓環境及疫苗不足為重要危險因子</li>
+              <li>M. felis 在眼科疾病中的角色仍待釐清</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">📈 研究里程碑</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot" style="background:var(--accent)"></div>
+                <div class="tl-date">2025 Q1</div>
+                <div class="tl-title">研究計畫書完成</div>
+                <div class="tl-desc">設計標準化問卷與評分量表，通過倫理委員會審查</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot" style="background:var(--accent)"></div>
+                <div class="tl-date">2025 Q2</div>
+                <div class="tl-title">收案正式啟動</div>
+                <div class="tl-desc">首批 5 家聯盟中心開始收案，平台上線</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2025 Q4</div>
+                <div class="tl-title">中期分析（目標 150 例）</div>
+                <div class="tl-desc">初步盛行率報告與危險因子分析</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2026 Q2</div>
+                <div class="tl-title">收案完成（目標 300 例）</div>
+                <div class="tl-desc">完整統計分析、論文撰寫</div>
+              </div>
+              <div class="tl-item" style="padding-bottom:0">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2026 Q4</div>
+                <div class="tl-title">論文投稿</div>
+                <div class="tl-desc">投稿 Journal of Feline Medicine and Surgery 或 Veterinary Ophthalmology</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title">🔢 研究目標</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="background:var(--tag-bg);padding:14px;border-radius:8px;border-left:4px solid var(--primary)">
+                <div style="font-weight:700;color:var(--primary);margin-bottom:4px">目標一：盛行率評估</div>
+                <div style="font-size:13px;color:var(--muted)">評估台灣貓咪 FHV-1、FCV、C. felis、M. felis 於各眼科疾病組與對照組的 PCR 陽性率</div>
+              </div>
+              <div style="background:#fdf3e3;padding:14px;border-radius:8px;border-left:4px solid var(--gold)">
+                <div style="font-weight:700;color:#9a5a10;margin-bottom:4px">目標二：危險因子分析</div>
+                <div style="font-size:13px;color:var(--muted)">多變量 Logistic Regression 識別年齡、品種、生活型態、疫苗接種等危險因子之 OR 值</div>
+              </div>
+              <div style="background:#e6f9ee;padding:14px;border-radius:8px;border-left:4px solid var(--accent)">
+                <div style="font-weight:700;color:#1a7a40;margin-bottom:4px">目標三：嚴重度預測因子</div>
+                <div style="font-size:13px;color:var(--muted)">評估病原陽性狀態對眼科症狀嚴重度評分的影響（GLM 分析）</div>
+              </div>
+              <div style="background:#fde8f8;padding:14px;border-radius:8px;border-left:4px solid #8e44ad">
+                <div style="font-weight:700;color:#6c2f9e;margin-bottom:4px">目標四：共同感染分析</div>
+                <div style="font-size:13px;color:var(--muted)">評估共同感染（≥2 病原）的頻率及其對疾病嚴重度的影響</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📊 預期成果</div>
+            <ul style="font-size:13px;line-height:2.1;padding-left:18px;color:var(--muted)">
+              <li>台灣首個貓眼科疾病多中心流行病學資料</li>
+              <li>提供臨床獸醫師循證診療依據</li>
+              <li>建立標準化貓眼科評分量表中文版</li>
+              <li>推動台灣加入國際獸醫眼科研究網絡</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 研究計畫書 -->
+    <div id="tab-protocol" class="tab-pane">
+      <div class="grid-2" style="gap:24px">
+        <div class="card">
+          <div class="card-title">📋 研究設計概要</div>
+          <table style="font-size:13px;width:100%">
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;color:var(--muted);width:120px">研究類型</td><td style="padding:8px 0"><strong>多中心橫斷面病例對照研究</strong></td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;color:var(--muted)">研究期間</td><td style="padding:8px 0" contenteditable="true">2025/01 — 2026/06</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;color:var(--muted)">目標樣本數</td><td style="padding:8px 0"><strong>300 隻</strong>（病例 210 + 對照 90）</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;color:var(--muted)">收案中心</td><td style="padding:8px 0">20–30 家動物眼科醫院</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;color:var(--muted)">每中心收案</td><td style="padding:8px 0">10–20 隻</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;color:var(--muted)">統計軟體</td><td style="padding:8px 0">SAS 9.4 / R 4.x</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;color:var(--muted)">顯著水準</td><td style="padding:8px 0">α = 0.05</td></tr>
+            <tr><td style="padding:8px 0;color:var(--muted)">實驗單位</td><td style="padding:8px 0">個別貓咪</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🔬 樣本採集與 PCR 方法</div>
+          <div class="section-divider">採樣方式</div>
+          <ul style="font-size:13px;line-height:2;padding-left:18px;color:var(--muted)">
+            <li>結膜棉棒拭子 × 2（雙眼各一）</li>
+            <li>口咽拭子 × 2</li>
+            <li>冷藏（4°C）送檢，24 小時內處理</li>
+          </ul>
+          <div class="section-divider">Real-time PCR 目標基因</div>
+          <table style="font-size:12px;width:100%;border-collapse:collapse">
+            <thead><tr style="background:var(--primary);color:#fff"><th style="padding:7px">病原</th><th style="padding:7px">目標基因</th><th style="padding:7px">GenBank</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:7px">FHV-1</td><td style="padding:7px">B gene</td><td style="padding:7px">S49775</td></tr>
+              <tr style="background:#fafbfc"><td style="padding:7px">FCV</td><td style="padding:7px">5' UTR</td><td style="padding:7px">DQ424892</td></tr>
+              <tr><td style="padding:7px"><em>C. felis</em></td><td style="padding:7px">ompA</td><td style="padding:7px">AP006861</td></tr>
+              <tr style="background:#fafbfc"><td style="padding:7px"><em>M. felis</em></td><td style="padding:7px">16S rRNA</td><td style="padding:7px">AY741674</td></tr>
+            </tbody>
+          </table>
+          <div class="section-divider">品質管制</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.9">6 種品質管制：PCR 陽性對照、陰性對照、萃取陰性對照、內部陽性對照（監測萃取效率）、RNA 品質對照、環境污染監測對照</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📐 納入/排除標準</div>
+          <div class="grid-2" style="gap:16px">
+            <div>
+              <div class="section-divider">病例組納入</div>
+              <ul style="font-size:12px;line-height:2;padding-left:16px;color:var(--muted)">
+                <li>有眼部臨床症狀之貓咪</li>
+                <li>符合任一眼科疾病診斷</li>
+                <li>飼主知情同意</li>
+              </ul>
+              <div class="section-divider">對照組納入</div>
+              <ul style="font-size:12px;line-height:2;padding-left:16px;color:var(--muted)">
+                <li>無眼科症狀之健康貓咪</li>
+                <li>例行健康檢查</li>
+              </ul>
+            </div>
+            <div>
+              <div class="section-divider">排除標準</div>
+              <ul style="font-size:12px;line-height:2;padding-left:16px;color:var(--muted)">
+                <li>已使用抗病毒/抗菌藥物（7 天內）</li>
+                <li>樣本品質不足</li>
+                <li>資料不完整（&gt;30% 缺漏）</li>
+              </ul>
+              <div class="section-divider">疫苗定義</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.9">成貓：2 年內核心疫苗（FCV + FHV-1 + 泛白）<br>幼/青少年貓：完成初免 + 第一次加強</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📊 統計分析計畫</div>
+          <div style="font-size:13px">
+            <div style="background:var(--tag-bg);padding:10px 14px;border-radius:6px;margin-bottom:8px">
+              <strong>步驟一：描述性統計</strong><br>
+              <span style="font-size:12px;color:var(--muted)">各組特徵以 n (%) 或 Mean ± SD 呈現</span>
+            </div>
+            <div style="background:#fdf3e3;padding:10px 14px;border-radius:6px;margin-bottom:8px">
+              <strong>步驟二：單變量分析</strong><br>
+              <span style="font-size:12px;color:var(--muted)">類別：χ²/Fisher's exact；連續：ANOVA；篩選門檻 P ≤ 0.25</span>
+            </div>
+            <div style="background:#e6f9ee;padding:10px 14px;border-radius:6px;margin-bottom:8px">
+              <strong>步驟三：多變量 — 臨床病況</strong><br>
+              <span style="font-size:12px;color:var(--muted)">Binary logistic regression；手動逐步篩選；報告 OR (95% CI)</span>
+            </div>
+            <div style="background:#fde8f8;padding:10px 14px;border-radius:6px">
+              <strong>步驟四：多變量 — 嚴重度</strong><br>
+              <span style="font-size:12px;color:var(--muted)">連續變數（體溫）：多元線性迴歸；評分：Generalized linear model</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 收案中心 -->
+    <div id="tab-centers" class="tab-pane">
+      <div class="alert alert-info" style="margin-bottom:20px">
+        以下為聯盟成員中心。各中心使用同一平台收案，資料匯出後統一由研究協調中心進行統計分析。
+      </div>
+      <div class="grid-3" style="gap:16px" id="centers-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <div style="margin-top:20px;text-align:center">
+        <button class="btn btn-primary btn-lg" onclick="document.querySelector('[onclick*=tab-join]').click()">申請加入聯盟 →</button>
+      </div>
+    </div>
+
+    <!-- 加入聯盟 -->
+    <div id="tab-join" class="tab-pane">
+      <div class="grid-2" style="gap:24px;align-items:start">
+        <div class="card">
+          <div class="card-title">✉ 申請加入 FACE 聯盟</div>
+          <div class="join-step">
+            <div class="join-num">1</div>
+            <div><div style="font-weight:700;margin-bottom:4px">閱讀研究計畫書</div><div style="font-size:13px;color:var(--muted)">下載並閱讀完整研究計畫書，確認符合收案條件</div></div>
+          </div>
+          <div class="join-step">
+            <div class="join-num">2</div>
+            <div><div style="font-weight:700;margin-bottom:4px">填寫申請表</div><div style="font-size:13px;color:var(--muted)">提供中心名稱、負責人、預計收案數量</div></div>
+          </div>
+          <div class="join-step">
+            <div class="join-num">3</div>
+            <div><div style="font-weight:700;margin-bottom:4px">完成訓練</div><div style="font-size:13px;color:var(--muted)">參加線上或實體培訓，學習標準化問卷填寫與樣本採集方式</div></div>
+          </div>
+          <div class="join-step" style="border:none">
+            <div class="join-num">4</div>
+            <div><div style="font-weight:700;margin-bottom:4px">開始收案</div><div style="font-size:13px;color:var(--muted)">取得中心代碼，使用本平台正式開始收案</div></div>
+          </div>
+          <div class="alert alert-success" style="margin-top:16px">
+            加入後將列入論文共同作者或致謝名單（依收案數量及貢獻度）
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📬 聯絡我們</div>
+          <form onsubmit="submitJoin(event)">
+            <div class="form-group"><label class="form-label">醫院 / 機構名稱 *</label><input class="form-control" id="j-name" required placeholder="XX動物醫院"></div>
+            <div class="form-group"><label class="form-label">負責人姓名 *</label><input class="form-control" id="j-contact" required placeholder="獸醫師 王小明"></div>
+            <div class="form-group"><label class="form-label">聯絡電子郵件 *</label><input class="form-control" type="email" id="j-email" required placeholder="vet@example.com"></div>
+            <div class="form-group"><label class="form-label">預計每月收案數</label>
+              <select class="form-control" id="j-cases">
+                <option value="1-3">1–3 隻</option>
+                <option value="4-8" selected>4–8 隻</option>
+                <option value="9+">9 隻以上</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">備註</label><textarea class="form-control" id="j-note" rows="3" placeholder="請簡述您的眼科專業背景或特殊設備..."></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">送出申請</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="main-footer" class="site-footer"></footer>
+<script src="assets/app.js"></script>
+<script>
+renderNav('about');
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'tab-centers') renderCenters();
+}
+
+const CENTERS = [
+  { name:'台大動物醫院', city:'台北', contact:'眼科部', cases:0, status:'active' },
+  { name:'中興大學獸醫院', city:'台中', contact:'眼科部', cases:0, status:'active' },
+  { name:'台灣動物眼科中心', city:'台北', contact:'', cases:0, status:'active' },
+  { name:'貓頻道動物醫院', city:'台北', contact:'', cases:0, status:'active' },
+  { name:'亞馬動物醫院', city:'台中', contact:'', cases:0, status:'recruiting' },
+  { name:'您的醫院', city:'全台', contact:'', cases:0, status:'recruiting' },
+];
+
+function renderCenters() {
+  const cases = getCases();
+  const grid = document.getElementById('centers-grid');
+  grid.innerHTML = CENTERS.map(c => {
+    const n = cases.filter(p => p.site === c.name).length;
+    return `<div class="center-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div style="font-weight:700;font-size:15px">${c.name}</div>
+        <span class="center-status ${c.status==='active'?'status-active':'status-recruiting'}">${c.status==='active'?'● 收案中':'◎ 招募中'}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">📍 ${c.city}${c.contact?' · '+c.contact:''}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:11px;color:var(--muted)">收案數</div>
+        <div style="font-size:20px;font-weight:800;color:var(--primary)">${n||c.cases}</div>
+      </div>
+      <div class="prog-wrap" style="margin-top:6px"><div class="prog-bar" style="width:${Math.min(100,(n||c.cases)/20*100)}%"></div></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:3px">${n||c.cases}/20 隻</div>
+    </div>`;
+  }).join('');
+}
+
+function submitJoin(e) {
+  e.preventDefault();
+  const name = document.getElementById('j-name').value;
+  alert(`感謝 ${name} 申請加入 FACE 聯盟！\n\n研究協調中心將於 3–5 個工作日內以電子郵件聯繫您。`);
+  e.target.reset();
+}
+
+// Hash routing
+const hash = location.hash.replace('#','');
+if (hash === 'centers') {
+  const btn = document.getElementById('btn-centers');
+  switchTab('tab-centers', btn);
+} else if (hash === 'protocol') {
+  document.querySelector('[onclick*="tab-protocol"]').click();
+}
+</script>
+</body>
+</html>

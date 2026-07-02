@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>研究收案 — FACE Platform</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.page-hero { background: linear-gradient(135deg,#103460,#1a5f8a); color:#fff; padding:32px 0; }
+.filter-bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+.pct-high { color:#c0392b; font-weight:700; }
+.pct-mid  { color:#e67e22; font-weight:600; }
+.pct-low  { color:#27ae60; }
+</style>
+</head>
+<body>
+<div id="main-nav" class="site-nav"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <div style="font-size:12px;opacity:.7;margin-bottom:6px">📋 研究收案系統</div>
+    <h1 style="font-size:28px;font-weight:800;margin-bottom:8px">病例資料收集</h1>
+    <p style="opacity:.8;font-size:14px">多中心橫斷面研究・標準化問卷・Real-time PCR 結果登錄</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:28px">
+  <div class="container">
+
+    <!-- Stats row -->
+    <div class="grid-4" style="margin-bottom:20px">
+      <div class="stat-card"><div class="stat-num" id="s-total">0</div><div class="stat-lbl">總收案數</div><div class="stat-sub">目標：300 隻</div></div>
+      <div class="stat-card" style="border-top-color:var(--warning)"><div class="stat-num" id="s-cases">0</div><div class="stat-lbl">病例組</div></div>
+      <div class="stat-card" style="border-top-color:var(--accent)"><div class="stat-num" id="s-ctrl">0</div><div class="stat-lbl">對照組</div></div>
+      <div class="stat-card" style="border-top-color:#8e44ad"><div class="stat-num" id="s-sites">0</div><div class="stat-lbl">收案中心數</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-table',this)">🗂 病例資料表</button>
+      <button class="tab-btn" onclick="switchTab('tab-site',this)">🏥 中心進度</button>
+    </div>
+
+    <!-- Tab: 病例資料表 -->
+    <div id="tab-table" class="tab-pane active">
+      <div class="filter-bar">
+        <input class="form-control" type="text" id="search-input" placeholder="🔍 搜尋病例編號、中心、品種..." style="width:260px" oninput="renderTable()">
+        <select class="form-control" id="filter-group" onchange="renderTable()" style="width:120px">
+          <option value="">全部分組</option>
+          <option value="病例">病例組</option>
+          <option value="對照">對照組</option>
+        </select>
+        <select class="form-control" id="filter-disease" onchange="renderTable()" style="width:140px">
+          <option value="">全部疾病</option>
+          <option value="結膜炎">結膜炎</option>
+          <option value="角膜炎">角膜炎</option>
+          <option value="葡萄膜炎">葡萄膜炎</option>
+          <option value="青光眼">青光眼</option>
+          <option value="乾眼症">乾眼症</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="clearFilters()">清除</button>
+        <span id="row-count" style="font-size:12px;color:var(--muted);margin-left:auto"></span>
+        <button class="btn btn-accent btn-sm" onclick="exportCSV()">⬇ 匯出 CSV</button>
+        <button class="btn btn-primary" onclick="openModal()">＋ 新增病例</button>
+      </div>
+
+      <div class="card" style="padding:0">
+        <div class="table-wrap">
+          <table id="cases-table">
+            <thead>
+              <tr>
+                <th>病例編號</th><th>收案中心</th><th>分組</th><th>年齡層</th>
+                <th>性別/結紮</th><th>品種</th><th>生活型態</th><th>同居貓數</th>
+                <th>疫苗</th><th>主要診斷</th>
+                <th>FHV-1</th><th>FCV</th><th>C. felis</th><th>M. felis</th>
+                <th>眼分泌物</th><th>結膜充血</th><th>角膜混濁</th>
+                <th>收案日期</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="cases-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: 中心進度 -->
+    <div id="tab-site" class="tab-pane">
+      <div class="card">
+        <div class="card-title">🏥 各中心收案進度</div>
+        <div id="site-progress-detail">
+          <div style="color:var(--muted);text-align:center;padding:30px">尚無資料</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════ MODAL ══════ -->
+<div class="modal-overlay" id="case-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">新增病例資料</div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <form id="case-form" onsubmit="saveCase(event)">
+
+      <div class="section-divider">基本資訊</div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">病例編號 *</label><input class="form-control" id="f-id" placeholder="EYE-2026-001" required></div>
+        <div class="form-group"><label class="form-label">收案中心 *</label><input class="form-control" id="f-site" placeholder="台大動物醫院" required></div>
+        <div class="form-group"><label class="form-label">收案日期</label><input class="form-control" type="date" id="f-date"></div>
+        <div class="form-group">
+          <label class="form-label">分組 *</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="group" value="病例" checked> 病例組</label>
+            <label class="radio-label"><input type="radio" name="group" value="對照"> 對照組</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider">基本特徵（Signalment）</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">年齡層</label>
+          <select class="form-control" id="f-age">
+            <option value="幼貓">幼貓（&lt;0.5 歲）</option>
+            <option value="青少年">青少年（0.5–2 歲）</option>
+            <option value="成貓" selected>成貓（2–10 歲）</option>
+            <option value="老齡">老齡（&gt;10 歲）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">性別 / 結紮</label>
+          <select class="form-control" id="f-sex">
+            <option value="公貓-未結">公貓 — 未結紮</option>
+            <option value="公貓-已結">公貓 — 已結紮</option>
+            <option value="母貓-未結">母貓 — 未結紮</option>
+            <option value="母貓-已結">母貓 — 已結紮</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">品種</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="breed" value="純種"> 純種</label>
+            <label class="radio-label"><input type="radio" name="breed" value="非純種" checked> 非純種（米克斯）</label>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">品種名稱（純種填寫）</label><input class="form-control" id="f-breed-name" placeholder="波斯貓、緬甸貓..."></div>
+      </div>
+
+      <div class="section-divider">生活史（Lifestyle）</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">生活型態</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="indoor" value="完全室內" checked> 完全室內</label>
+            <label class="radio-label"><input type="radio" name="indoor" value="有戶外活動"> 有戶外活動</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">同居貓咪數</label>
+          <select class="form-control" id="f-cats">
+            <option value="1">1 隻（獨居）</option>
+            <option value="2-6">2–6 隻</option>
+            <option value=">6">&gt;6 隻（多貓環境）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">疫苗接種狀況</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="vacc" value="適當" checked> 適當（2 年內核心疫苗）</label>
+            <label class="radio-label"><input type="radio" name="vacc" value="不足"> 不足/未接種</label>
+            <label class="radio-label"><input type="radio" name="vacc" value="不明"> 不明</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider">臨床診斷</div>
+      <div class="form-group">
+        <label class="form-label">主要眼科診斷（可複選）</label>
+        <div class="check-group">
+          <label class="check-label"><input type="checkbox" name="diagnosis" value="結膜炎"> 結膜炎</label>
+          <label class="check-label"><input type="checkbox" name="diagnosis" value="角膜炎"> 角膜炎</label>
+          <label class="check-label"><input type="checkbox" name="diagnosis" value="葡萄膜炎"> 葡萄膜炎</label>
+          <label class="check-label"><input type="checkbox" name="diagnosis" value="青光眼"> 青光眼</label>
+          <label class="check-label"><input type="checkbox" name="diagnosis" value="乾眼症"> 乾眼症（KCS）</label>
+          <label class="check-label"><input type="checkbox" name="diagnosis" value="眼瞼疾病"> 眼瞼疾病</label>
+          <label class="check-label"><input type="checkbox" name="diagnosis" value="眼後節疾病"> 眼後節疾病</label>
+        </div>
+      </div>
+
+      <div class="section-divider">臨床症狀嚴重度評分</div>
+      <div id="score-rows"></div>
+
+      <div class="section-divider">數值量測</div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">眼壓（mmHg，雙眼平均）</label><input class="form-control" type="number" id="s-iop" placeholder="正常 15–25"></div>
+        <div class="form-group"><label class="form-label">STT 值（mm/min）</label><input class="form-control" type="number" id="s-stt" placeholder="正常 ≥15"></div>
+        <div class="form-group"><label class="form-label">體溫（°C）</label><input class="form-control" type="number" id="f-temp" step="0.1" placeholder="38.5"></div>
+      </div>
+
+      <div class="section-divider">全身症狀</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">食慾下降</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="hyporexia" value="否" checked> 否</label>
+            <label class="radio-label"><input type="radio" name="hyporexia" value="是"> 是</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">精神沉鬱</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="lethargy" value="否" checked> 否</label>
+            <label class="radio-label"><input type="radio" name="lethargy" value="是"> 是</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider">Real-time PCR 結果</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">FHV-1</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="pcr-fhv1" value="陽性"> 陽性</label>
+            <label class="radio-label"><input type="radio" name="pcr-fhv1" value="陰性" checked> 陰性</label>
+            <label class="radio-label"><input type="radio" name="pcr-fhv1" value="未檢"> 未檢</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">FCV</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="pcr-fcv" value="陽性"> 陽性</label>
+            <label class="radio-label"><input type="radio" name="pcr-fcv" value="陰性" checked> 陰性</label>
+            <label class="radio-label"><input type="radio" name="pcr-fcv" value="未檢"> 未檢</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chlamydophila felis</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="pcr-cf" value="陽性"> 陽性</label>
+            <label class="radio-label"><input type="radio" name="pcr-cf" value="陰性" checked> 陰性</label>
+            <label class="radio-label"><input type="radio" name="pcr-cf" value="未檢"> 未檢</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mycoplasma felis</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="pcr-mf" value="陽性"> 陽性</label>
+            <label class="radio-label"><input type="radio" name="pcr-mf" value="陰性" checked> 陰性</label>
+            <label class="radio-label"><input type="radio" name="pcr-mf" value="未檢"> 未檢</label>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+        <button type="submit" class="btn btn-primary">💾 儲存病例</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal()">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer id="main-footer" class="site-footer"></footer>
+<script src="assets/app.js"></script>
+<script>
+renderNav('research');
+
+// Score sliders config
+const SCORES = [
+  { id:'discharge',  label:'眼分泌物',   max:4, descs:['無','輕微漿液性','中度黏液性','嚴重膿性','極重度持續'] },
+  { id:'conjunctiva',label:'結膜充血',   max:4, descs:['無','輕微','中度','嚴重+水腫','極重+化學性炎'] },
+  { id:'cornea',     label:'角膜混濁',   max:3, descs:['透明','輕微','中度','嚴重/血管新生'] },
+  { id:'ulcer',      label:'角膜潰瘍',   max:3, descs:['無','表層','基質','穿孔性'] },
+];
+
+function buildScoreRows() {
+  document.getElementById('score-rows').innerHTML = SCORES.map(s => `
+    <div class="score-row" style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div style="width:90px;font-size:12px;font-weight:600;color:var(--text);flex-shrink:0">${s.label}</div>
+      <input type="range" min="0" max="${s.max}" value="0" id="s-${s.id}"
+        style="flex:1;accent-color:var(--primary)"
+        oninput="updateScoreUI('${s.id}',${JSON.stringify(s.descs)})">
+      <div id="sv-${s.id}" style="width:26px;text-align:center;font-weight:800;color:var(--primary);font-size:15px">0</div>
+      <div id="sd-${s.id}" style="font-size:11px;color:var(--muted);min-width:130px">${s.descs[0]}</div>
+    </div>`).join('');
+}
+buildScoreRows();
+
+function updateScoreUI(id, descs) {
+  const v = document.getElementById('s-' + id).value;
+  document.getElementById('sv-' + id).textContent = v;
+  document.getElementById('sd-' + id).textContent = descs[v] || '';
+}
+
+function getRadio(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; }
+function getChecked(name) { return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value); }
+function setRadio(name, val) { const el = document.querySelector(`input[name="${name}"][value="${val}"]`); if (el) el.checked = true; }
+
+// Tabs
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'tab-site') renderSiteProgress();
+}
+
+// Modal
+function openModal(editIdx) {
+  document.getElementById('case-modal').classList.add('open');
+  const form = document.getElementById('case-form');
+  if (editIdx !== undefined) {
+    loadToForm(editIdx);
+    form.dataset.editIdx = editIdx;
+    document.getElementById('modal-title').textContent = '編輯病例資料';
+  } else {
+    form.reset();
+    buildScoreRows();
+    document.getElementById('f-date').value = new Date().toISOString().slice(0,10);
+    delete form.dataset.editIdx;
+    document.getElementById('modal-title').textContent = '新增病例資料';
+  }
+}
+function closeModal() { document.getElementById('case-modal').classList.remove('open'); }
+
+function saveCase(e) {
+  e.preventDefault();
+  const obj = {
+    id: document.getElementById('f-id').value.trim(),
+    site: document.getElementById('f-site').value.trim(),
+    date: document.getElementById('f-date').value,
+    group: getRadio('group'),
+    age: document.getElementById('f-age').value,
+    sex: document.getElementById('f-sex').value,
+    breed: getRadio('breed'),
+    breedName: document.getElementById('f-breed-name').value,
+    indoor: getRadio('indoor'),
+    cats: document.getElementById('f-cats').value,
+    vacc: getRadio('vacc'),
+    diagnosis: getChecked('diagnosis'),
+    scores: Object.fromEntries(SCORES.map(s => [s.id, +document.getElementById('s-'+s.id).value])),
+    iop: document.getElementById('s-iop').value,
+    stt: document.getElementById('s-stt').value,
+    temp: document.getElementById('f-temp').value,
+    hyporexia: getRadio('hyporexia'),
+    lethargy: getRadio('lethargy'),
+    pcr: { fhv1: getRadio('pcr-fhv1'), fcv: getRadio('pcr-fcv'), cf: getRadio('pcr-cf'), mf: getRadio('pcr-mf') }
+  };
+  const cases = getCases();
+  const editIdx = document.getElementById('case-form').dataset.editIdx;
+  if (editIdx !== undefined) cases[editIdx] = obj; else cases.push(obj);
+  saveCases(cases);
+  closeModal();
+  refreshAll();
+}
+
+function loadToForm(idx) {
+  const c = getCases()[idx];
+  document.getElementById('f-id').value = c.id;
+  document.getElementById('f-site').value = c.site;
+  document.getElementById('f-date').value = c.date || '';
+  setRadio('group', c.group);
+  document.getElementById('f-age').value = c.age;
+  document.getElementById('f-sex').value = c.sex;
+  setRadio('breed', c.breed);
+  document.getElementById('f-breed-name').value = c.breedName || '';
+  setRadio('indoor', c.indoor);
+  document.getElementById('f-cats').value = c.cats;
+  setRadio('vacc', c.vacc);
+  document.querySelectorAll('input[name="diagnosis"]').forEach(cb => cb.checked = (c.diagnosis||[]).includes(cb.value));
+  buildScoreRows();
+  SCORES.forEach(s => {
+    const el = document.getElementById('s-'+s.id);
+    if (el && c.scores) { el.value = c.scores[s.id] || 0; updateScoreUI(s.id, s.descs); }
+  });
+  document.getElementById('s-iop').value = c.iop || '';
+  document.getElementById('s-stt').value = c.stt || '';
+  document.getElementById('f-temp').value = c.temp || '';
+  setRadio('hyporexia', c.hyporexia);
+  setRadio('lethargy', c.lethargy);
+  if (c.pcr) { setRadio('pcr-fhv1',c.pcr.fhv1); setRadio('pcr-fcv',c.pcr.fcv); setRadio('pcr-cf',c.pcr.cf); setRadio('pcr-mf',c.pcr.mf); }
+}
+
+function deleteCase(idx) {
+  if (!confirm('確定刪除此病例？')) return;
+  const cases = getCases(); cases.splice(idx,1); saveCases(cases); refreshAll();
+}
+
+// Table
+function renderTable() {
+  const search = document.getElementById('search-input').value.toLowerCase();
+  const gf = document.getElementById('filter-group').value;
+  const df = document.getElementById('filter-disease').value;
+  const cases = getCases();
+  const filtered = cases.filter((c,i) => {
+    const txt = [c.id,c.site,c.breed,c.breedName,c.age].join(' ').toLowerCase();
+    return (!search||txt.includes(search)) && (!gf||c.group===gf) && (!df||(c.diagnosis||[]).includes(df));
+  });
+  document.getElementById('row-count').textContent = `顯示 ${filtered.length} / ${cases.length} 筆`;
+  const tbody = document.getElementById('cases-tbody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="19" style="text-align:center;padding:30px;color:var(--muted)">尚無病例資料，點擊「＋ 新增病例」開始收案</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(c => {
+    const ri = cases.indexOf(c);
+    return `<tr>
+      <td><strong>${c.id}</strong></td>
+      <td>${c.site}</td>
+      <td><span class="tag ${c.group==='對照'?'tag-ctrl':'tag-case'}">${c.group}</span></td>
+      <td>${c.age}</td><td>${c.sex}</td>
+      <td>${c.breed}${c.breedName?' ('+c.breedName+')':''}</td>
+      <td>${c.indoor}</td><td>${c.cats}</td>
+      <td>${c.vacc==='適當'?'<span class="tag tag-neg">適當</span>':'<span class="tag tag-pos">不足</span>'}</td>
+      <td>${(c.diagnosis||[]).join('、')||'—'}</td>
+      <td>${pcrTag(c.pcr?.fhv1)}</td><td>${pcrTag(c.pcr?.fcv)}</td>
+      <td>${pcrTag(c.pcr?.cf)}</td><td>${pcrTag(c.pcr?.mf)}</td>
+      <td>${c.scores?.discharge??'—'}</td><td>${c.scores?.conjunctiva??'—'}</td><td>${c.scores?.cornea??'—'}</td>
+      <td>${c.date||'—'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-outline btn-sm" onclick="openModal(${ri})">編輯</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCase(${ri})">刪</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// Site progress
+function renderSiteProgress() {
+  const cases = getCases();
+  const sites = [...new Set(cases.map(c=>c.site).filter(Boolean))];
+  const el = document.getElementById('site-progress-detail');
+  if (!sites.length) { el.innerHTML='<div style="color:var(--muted);text-align:center;padding:30px">尚無資料</div>'; return; }
+  const rows = sites.map(s => {
+    const sc = cases.filter(c=>c.site===s);
+    const cases_ = sc.filter(c=>c.group==='病例').length;
+    const ctrl_ = sc.filter(c=>c.group==='對照').length;
+    return { s, total:sc.length, cases:cases_, ctrl:ctrl_ };
+  }).sort((a,b)=>b.total-a.total);
+  const maxN = rows[0].total;
+  el.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>中心</th><th>總收案</th><th>病例組</th><th>對照組</th><th>進度（目標 10–20 隻）</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+      <td><strong>${r.s}</strong></td>
+      <td>${r.total}</td>
+      <td><span class="tag tag-case">${r.cases}</span></td>
+      <td><span class="tag tag-ctrl">${r.ctrl}</span></td>
+      <td style="min-width:160px">
+        <div class="prog-wrap"><div class="prog-bar" style="width:${Math.min(100,r.total/20*100)}%"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px">${r.total}/20</div>
+      </td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+// Stats row
+function refreshStats() {
+  const cases = getCases();
+  document.getElementById('s-total').textContent = cases.length;
+  document.getElementById('s-cases').textContent = cases.filter(c=>c.group==='病例').length;
+  document.getElementById('s-ctrl').textContent = cases.filter(c=>c.group==='對照').length;
+  document.getElementById('s-sites').textContent = [...new Set(cases.map(c=>c.site).filter(Boolean))].length;
+}
+
+function clearFilters() {
+  document.getElementById('search-input').value='';
+  document.getElementById('filter-group').value='';
+  document.getElementById('filter-disease').value='';
+  renderTable();
+}
+
+function refreshAll() { refreshStats(); renderTable(); }
+refreshAll();
+</script>
+</body>
+</html>
